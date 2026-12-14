@@ -13,6 +13,7 @@ Projet d'entraînement : CDA 2026-2027, Claire Naudin.
 
     php bin/lancer.php exemples/hello.uni
     php bin/lancer.php exemples/fizzbuzz.uni
+    php bin/lancer.php exemples/sinonsi.uni
 
 ## Le langage en bref
 
@@ -23,7 +24,7 @@ Fichiers `.uni`, une instruction par ligne, blocs fermés par `fin`, commentaire
 - `crier x` affiche avec retour à la ligne, `murmurer x` sans.
 - `licorne x = 1` crée ou modifie une variable.
 - `galoper i de 1 a 10 ... fin` est une boucle.
-- `si a == b ... sinon ... fin` est une condition.
+- `si a == b ... sinon si a == c ... sinon ... fin` est une condition. Un seul `fin` ferme toute la chaîne.
 - Opérateurs : `+ - * / %`, comparaisons `== != < > <= >=`.
 - Une seule opération par expression : `licorne r = i % 3`, puis `si r == 0`.
 
@@ -41,20 +42,24 @@ Règles complètes : `docs/syntaxe.md`.
 
 ## Tests
 
-    php tests/lexer.php
-    php tests/parser.php
-    php tests/executeur.php
-    php tests/exemples.php
-    php bin/lancer.php exemples/hello.uni
-    php bin/lancer.php exemples/fizzbuzz.uni
+    php tests/testlexer.php
+    php tests/testparser.php
+    php tests/testexecuteur.php
+    php tests/testexemples.php
+
+Chaque test affiche `OK : N cas`, ou la liste des échecs.
+
+- `tests/testlexer.php` : découpage en mots.
+- `tests/testparser.php` : arbre et erreurs de structure.
+- `tests/testexecuteur.php` : affichage, variables, boucle, condition, modulo, erreurs.
+- `tests/testexemples.php` : exemples lancés de bout en bout.
 
 ## Limites connues
 
 - Entiers et textes uniquement, pas de conversion entre les deux.
-- Pas de `sinon si`, pas de fonctions, pas de saisie clavier.
+- Pas de fonctions, pas de saisie clavier.
 - `si x` (un seul mot) est accepté par le parser et teste la valeur telle quelle.
 - `crier` d'une comparaison affiche `1` ou rien.
-- `tests/executeur.php` teste l'exécuteur ; `tests/exemples.php` couvre les exemples de bout en bout.
 
 ## Sources
 

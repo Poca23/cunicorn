@@ -22,6 +22,8 @@ $attendu = [
     ['crier i % 3 == 0', 'ligne 1 : expression attendue : une valeur ou a op b'],
     ['licorne si = 1', 'ligne 1 : nom de variable invalide : si'],
     ['danser', 'ligne 1 : instruction inconnue : danser'],
+    ["si x == 1\n  crier 1\nsinon si x == 2\n  crier 2\nsinon\n  crier 3\nfin", '1 instruction(s)'],
+    ["si x == 1\n  crier 1\nsinon si x == 2\n  crier 2", 'ligne 4 : fin attendu'],
 ];
 
 $echecs = 0;

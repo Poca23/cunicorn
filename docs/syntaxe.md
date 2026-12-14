@@ -28,13 +28,13 @@ Fichiers : extension `.uni`. Lancement : `php bin/lancer.php fichier.uni`.
 
 ## Instructions
 
-| Instruction                   | Syntaxe                           | Effet                                      |
-| ----------------------------- | --------------------------------- | ------------------------------------------ |
-| Affichage + retour à la ligne | `crier expression`                | Affiche puis saute une ligne.              |
-| Affichage sans retour         | `murmurer expression`             | Affiche, sans saut de ligne.               |
-| Variable                      | `licorne x = expression`          | Crée ou modifie `x`.                       |
-| Boucle                        | `galoper i de 1 a 100` ... `fin`  | `i` va de 1 à 100 inclus.                  |
-| Condition                     | `si a op b` ... `sinon` ... `fin` | `sinon` est facultatif. Pas de `sinon si`. |
+| Instruction                   | Syntaxe                                                 | Effet                                                  |
+| ----------------------------- | ------------------------------------------------------- | ------------------------------------------------------ |
+| Affichage + retour à la ligne | `crier expression`                                      | Affiche puis saute une ligne.                          |
+| Affichage sans retour         | `murmurer expression`                                   | Affiche, sans saut de ligne.                           |
+| Variable                      | `licorne x = expression`                                | Crée ou modifie `x`.                                   |
+| Boucle                        | `galoper i de 1 a 100` ... `fin`                        | `i` va de 1 à 100 inclus.                              |
+| Condition                     | `si a op b` ... `sinon si a op b` ... `sinon` ... `fin` | `sinon si` et `sinon` sont facultatifs. Un seul `fin`. |
 
 ## Erreurs (arrêt immédiat, message sur la sortie d'erreur)
 
