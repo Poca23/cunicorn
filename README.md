@@ -1,5 +1,3 @@
-cat > README.md <<'FIN'
-
 # CUnicorn
 
 Un petit langage de programmation interprété, écrit en PHP natif.
@@ -59,4 +57,3 @@ Règles complètes : `docs/syntaxe.md`.
 ## Sources
 
 Idée de l'exercice : article Wikipedia « Esoteric programming language ». Tout le code a été écrit pour ce projet avec l'aide d'un LLM, sans code copié.
-FIN
