@@ -1,5 +1,5 @@
 <?php
-const RESERVES = ['crier', 'murmurer', 'licorne', 'galoper', 'de', 'a', 'fin', 'si', 'sinon'];
+require_once __DIR__ . '/parserexpr.php';
 
 // Transforme les lignes du lexer en arbre d'instructions.
 function parser($lignes)
@@ -81,20 +81,4 @@ function parsersi($lignes, &$position, $mots, $ligne)
             : parserbloc($lignes, $position, true);
     }
     return ['type' => 'si', 'ligne' => $ligne, 'expr' => $expr, 'alors' => $alors, 'sinon' => $sinon];
-}
-
-// Une expression : 1 mot, ou 3 mots (a op b).
-function parserexpr($mots, $ligne)
-{
-    if (count($mots) !== 1 && count($mots) !== 3) {
-        erreur($ligne, 'expression attendue : une valeur ou a op b');
-    }
-    return $mots;
-}
-
-function verifiernom($nom, $ligne)
-{
-    if (!preg_match('/^[a-z][a-z0-9_]*$/', $nom) || in_array($nom, RESERVES)) {
-        erreur($ligne, "nom de variable invalide : $nom");
-    }
 }
