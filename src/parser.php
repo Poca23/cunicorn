@@ -42,6 +42,13 @@ function parserinstruction($lignes, &$position)
         }
         return ['type' => $type, 'ligne' => $ligne, 'nom' => $mots[1], 'expr' => parserexpr(array_slice($mots, 3), $ligne)];
     }
+    if ($type === 'lire') {
+        verifiernom($mots[1] ?? '', $ligne);
+        if (count($mots) !== 2) {
+            erreur($ligne, 'forme attendue : lire x');
+        }
+        return ['type' => $type, 'ligne' => $ligne, 'nom' => $mots[1]];
+    }
     if ($type === 'galoper') {
         verifiernom($mots[1] ?? '', $ligne);
         if (count($mots) !== 6 || $mots[2] !== 'de' || $mots[4] !== 'a') {

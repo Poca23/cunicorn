@@ -1,4 +1,4 @@
-# Syntaxe de CUnicorn (version 0.5, validée)
+# Syntaxe de CUnicorn (version 0.6, validée)
 
 Fichiers : extension `.uni`. Lancement : `php bin/lancer.php fichier.uni`.
 
@@ -9,7 +9,7 @@ Fichiers : extension `.uni`. Lancement : `php bin/lancer.php fichier.uni`.
 - Commentaire : `#` jusqu'à la fin de la ligne.
 - Mots-clés et noms de variables en minuscules.
 - Nom de variable : lettres minuscules, chiffres et tiret bas, commence par une lettre (`i`, `total_2`).
-- Mots réservés (interdits comme noms) : `crier`, `murmurer`, `licorne`, `galoper`, `de`, `a`, `fin`, `si`, `sinon`, `et`, `ou`, `non`. Attention : `a` et `de` sont réservés (boucle `galoper i de 1 a 10`), donc `licorne a = 1` est refusé.
+- Mots réservés (interdits comme noms) : `crier`, `murmurer`, `licorne`, `galoper`, `de`, `a`, `fin`, `si`, `sinon`, `et`, `ou`, `non`, `lire`. Attention : `a` et `de` sont réservés (boucle `galoper i de 1 a 10`), donc `licorne a = 1` est refusé.
 - Le lanceur refuse un fichier qui n'existe pas ou qui ne se termine pas par `.uni`. `php bin/lancer.php --aide` affiche l'usage.
 
 ## Valeurs
@@ -30,13 +30,14 @@ Fichiers : extension `.uni`. Lancement : `php bin/lancer.php fichier.uni`.
 
 ## Instructions
 
-| Instruction                   | Syntaxe                                                 | Effet                                                  |
-| ----------------------------- | ------------------------------------------------------- | ------------------------------------------------------ |
-| Affichage + retour à la ligne | `crier expression`                                      | Affiche puis saute une ligne.                          |
-| Affichage sans retour         | `murmurer expression`                                   | Affiche, sans saut de ligne.                           |
-| Variable                      | `licorne x = expression`                                | Crée ou modifie `x`.                                   |
-| Boucle                        | `galoper i de 1 a 100` ... `fin`                        | `i` va de 1 à 100 inclus.                              |
-| Condition                     | `si a op b` ... `sinon si a op b` ... `sinon` ... `fin` | `sinon si` et `sinon` sont facultatifs. Un seul `fin`. |
+| Instruction                   | Syntaxe                                                 | Effet                                                                          |
+| ----------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Affichage + retour à la ligne | `crier expression`                                      | Affiche puis saute une ligne.                                                  |
+| Affichage sans retour         | `murmurer expression`                                   | Affiche, sans saut de ligne.                                                   |
+| Variable                      | `licorne x = expression`                                | Crée ou modifie `x`.                                                           |
+| Boucle                        | `galoper i de 1 a 100` ... `fin`                        | `i` va de 1 à 100 inclus.                                                      |
+| Condition                     | `si a op b` ... `sinon si a op b` ... `sinon` ... `fin` | `sinon si` et `sinon` sont facultatifs. Un seul `fin`.                         |
+| Saisie                        | `lire x`                                                | Lit une ligne au clavier dans `x` (entier si chiffres seulement, sinon texte). |
 
 ## Erreurs (arrêt immédiat, message sur la sortie d'erreur)
 

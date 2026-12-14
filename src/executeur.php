@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/entree.php';
+
 const LIMITE = 1000000;
 // Execute une liste d'instructions. $variables est partage par reference.
 function executer($arbre, &$variables)
@@ -14,6 +16,10 @@ function executer($arbre, &$variables)
                 break;
             case 'licorne':
                 $variables[$instruction['nom']] = evaluer($instruction['expr'], $variables, $ligne);
+                break;
+            case 'lire':
+                $saisie = lireentree() ?? erreur($ligne, 'fin de saisie');
+                $variables[$instruction['nom']] = ctype_digit($saisie) ? (int) $saisie : $saisie;
                 break;
             case 'galoper':
                 $debut = evaluer($instruction['debut'], $variables, $ligne);

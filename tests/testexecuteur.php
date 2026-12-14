@@ -1,4 +1,9 @@
 <?php
+// Fausse saisie : chaque cas fixe $GLOBALS['saisie'] (null = fin de saisie).
+function lireentree()
+{
+    return $GLOBALS['saisie'];
+}
 require_once __DIR__ . '/../src/erreur.php';
 require_once __DIR__ . '/../src/lexer.php';
 require_once __DIR__ . '/../src/parser.php';
@@ -58,10 +63,16 @@ oui
     ['et ou', "licorne x = 1\nlicorne y = 0\ncrier x et y\ncrier x ou y", "\n1\n", null],
     ['ou faux', "licorne x = 0\nlicorne y = 0\ncrier x ou y", "\n", null],
     ['et texte', 'crier "x" et 1', "1\n", null],
+    ['lire entier', "lire x\ncrier x + 1", "42\n", null, '41'],
+    ['lire texte', "lire x\ncrier x", "bob\n", null, 'bob'],
+    ['lire vide', "lire x\ncrier x", "\n", null, ''],
+    ['lire fin de saisie', 'lire x', '', 'ligne 1 : fin de saisie', null],
 ];
 
 $echecs = 0;
-foreach ($cas as [$nom, $code, $attendu, $erreur]) {
+foreach ($cas as $cas1) {
+    [$nom, $code, $attendu, $erreur] = $cas1;
+    $GLOBALS['saisie'] = $cas1[4] ?? null;
     $variables = [];
     ob_start();
     try {
