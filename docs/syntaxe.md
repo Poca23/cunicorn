@@ -1,4 +1,4 @@
-# Syntaxe de CUnicorn (version 0.3, validée)
+# Syntaxe de CUnicorn (version 0.4, validée)
 
 Fichiers : extension `.uni`. Lancement : `php bin/lancer.php fichier.uni`.
 
@@ -9,7 +9,7 @@ Fichiers : extension `.uni`. Lancement : `php bin/lancer.php fichier.uni`.
 - Commentaire : `#` jusqu'à la fin de la ligne.
 - Mots-clés et noms de variables en minuscules.
 - Nom de variable : lettres minuscules, chiffres et tiret bas, commence par une lettre (`i`, `total_2`).
-- Mots réservés (interdits comme noms) : `crier`, `murmurer`, `licorne`, `galoper`, `de`, `a`, `fin`, `si`, `sinon`.
+- Mots réservés (interdits comme noms) : `crier`, `murmurer`, `licorne`, `galoper`, `de`, `a`, `fin`, `si`, `sinon`, `et`, `ou`, `non`.
 - Le lanceur refuse un fichier qui n'existe pas ou qui ne se termine pas par `.uni`. `php bin/lancer.php --aide` affiche l'usage.
 
 ## Valeurs
@@ -26,6 +26,7 @@ Fichiers : extension `.uni`. Lancement : `php bin/lancer.php fichier.uni`.
 - `+` accepte aussi texte + texte (concaténation).
 - Texte + nombre, ou texte avec `- * / %` : erreur.
 - Comparaison : `== != < > <= >=`, utilisable dans `si`, entre deux valeurs de même type.
+- Logique : `a et b`, `a ou b`, `non a`, sur des valeurs ou des variables (pas de comparaison directe : `licorne ok = i % 3`, puis `si non ok`). `0` et `""` sont faux, le reste est vrai.
 
 ## Instructions
 

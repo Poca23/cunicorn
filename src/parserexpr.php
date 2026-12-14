@@ -1,11 +1,12 @@
 <?php
-const RESERVES = ['crier', 'murmurer', 'licorne', 'galoper', 'de', 'a', 'fin', 'si', 'sinon'];
+const RESERVES = ['crier', 'murmurer', 'licorne', 'galoper', 'de', 'a', 'fin', 'si', 'sinon', 'et', 'ou', 'non'];
 
-// Une expression : 1 mot, ou 3 mots (a op b).
+// Une expression : 1 mot, "non x" (2 mots), ou "a op b" (3 mots).
 function parserexpr($mots, $ligne)
 {
-    if (count($mots) !== 1 && count($mots) !== 3) {
-        erreur($ligne, 'expression attendue : une valeur ou a op b');
+    $n = count($mots);
+    if ($n === 0 || $n > 3 || ($n === 2 && $mots[0] !== 'non')) {
+        erreur($ligne, 'expression attendue : une valeur, non a, ou a op b');
     }
     return $mots;
 }

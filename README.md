@@ -28,6 +28,7 @@ Fichiers `.uni`, une instruction par ligne, blocs fermés par `fin`, commentaire
 - `si a == b ... sinon si a == c ... sinon ... fin` est une condition. Un seul `fin` ferme toute la chaîne.
 - Opérateurs : `+ - * / %`, comparaisons `== != < > <= >=`.
 - Une seule opération par expression : `licorne r = i % 3`, puis `si r == 0`.
+- Logique : `a et b`, `a ou b`, `non a`.
 
 Règles complètes : `docs/syntaxe.md`.
 
