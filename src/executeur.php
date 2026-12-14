@@ -37,11 +37,14 @@ function executer($arbre, &$variables)
     }
 }
 
-// Evalue une expression de 1 mot ou de 3 mots (a op b).
+// Evalue une expression de 1 mot, "non x" (2 mots) ou "a op b" (3 mots).
 function evaluer($expr, $variables, $ligne)
 {
     if (count($expr) === 1) {
         return valeur($expr[0], $variables, $ligne);
+    }
+    if (count($expr) === 2) {
+        return !valeur($expr[1], $variables, $ligne);
     }
     return calculer(valeur($expr[0], $variables, $ligne), $expr[1], valeur($expr[2], $variables, $ligne), $ligne);
 }

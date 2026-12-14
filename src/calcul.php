@@ -2,6 +2,9 @@
 // Calcule "a op b". Les erreurs de type et de division par zero sont ici.
 function calculer($a, $op, $b, $ligne)
 {
+    if ($op === 'et' || $op === 'ou') {
+        return $op === 'et' ? ($a && $b) : ($a || $b);
+    }
     if (gettype($a) !== gettype($b)) {
         erreur($ligne, 'types incompatibles');
     }

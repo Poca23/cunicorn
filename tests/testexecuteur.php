@@ -54,6 +54,9 @@ oui
     ['types incompatibles', 'crier "x" + 1', '', 'ligne 1 : types incompatibles'],
     ['boucle trop longue', "galoper i de 1 a 99999999\nfin", '', 'ligne 1 : boucle trop longue (limite 1000000)'],
     ['bornes texte', "galoper i de \"a\" a \"z\"\nfin", '', 'ligne 1 : types incompatibles'],
+    ['non', "licorne a = 0\ncrier non a", "1\n", null],
+    ['et ou', "licorne a = 1\nlicorne b = 0\ncrier a et b\ncrier a ou b", "\n1\n", null],
+    ['et texte', 'crier "x" et 1', "1\n", null],
 ];
 
 $echecs = 0;
