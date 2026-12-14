@@ -94,7 +94,9 @@ function parserexpr($mots, $ligne)
 
 function verifiernom($nom, $ligne)
 {
-    if (!preg_match('/^[a-z][a-z0-9]*$/', $nom) || in_array($nom, RESERVES)) {
+    if (!preg_match('/^[a-z][a-z0-9_]*$/', $nom) || in_array($nom, RESERVES)) {
         erreur($ligne, "nom de variable invalide : $nom");
     }
 }
+
+exit($echecs ? 1 : 0);

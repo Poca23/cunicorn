@@ -8,7 +8,7 @@ Fichiers : extension `.uni`. Lancement : `php bin/lancer.php fichier.uni`.
 - Les blocs se ferment avec `fin`. L'indentation est libre (conseil : 2 espaces).
 - Commentaire : `#` jusqu'à la fin de la ligne.
 - Mots-clés et noms de variables en minuscules.
-- Nom de variable : lettres minuscules et chiffres, commence par une lettre (`i`, `total2`).
+- Nom de variable : lettres minuscules, chiffres et tiret bas, commence par une lettre (i, total_2).
 - Mots réservés (interdits comme noms) : `crier`, `murmurer`, `licorne`, `galoper`, `de`, `a`, `fin`, `si`, `sinon`.
 
 ## Valeurs

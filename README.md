@@ -14,6 +14,7 @@ Projet d'entraînement : CDA 2026-2027, Claire Naudin.
     php bin/lancer.php exemples/hello.uni
     php bin/lancer.php exemples/fizzbuzz.uni
     php bin/lancer.php exemples/sinonsi.uni
+    php bin/lancer.php --aide
 
 ## Le langage en bref
 
@@ -46,6 +47,7 @@ Règles complètes : `docs/syntaxe.md`.
     php tests/testparser.php
     php tests/testexecuteur.php
     php tests/testexemples.php
+    Une CI GitHub Actions (.github/workflows/tests.yml) lance ces tests à chaque push.
 
 Chaque test affiche `OK : N cas`, ou la liste des échecs.
 
@@ -60,6 +62,7 @@ Chaque test affiche `OK : N cas`, ou la liste des échecs.
 - Pas de fonctions, pas de saisie clavier.
 - `si x` (un seul mot) est accepté par le parser et teste la valeur telle quelle.
 - `crier` d'une comparaison affiche `1` ou rien.
+- Une boucle est limitée à 1 000 000 d'itérations.
 
 ## Sources
 
