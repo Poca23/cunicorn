@@ -51,6 +51,7 @@ Format : `ligne N : message`, suivi de la ligne source indentée de 2 espaces :
 - `fin attendu` (bloc non fermé) ou `fin inattendu` (fin en trop).
 - `types incompatibles` (texte + nombre, etc.).
 - `instruction inconnue : mot`.
+- `fin de saisie` : `lire` alors que l'entrée est terminée (Ctrl+D ou fichier vide).
 - `boucle trop longue (limite 1000000)` : plus de 1 000 000 d'itérations. Les bornes de `galoper` doivent être des entiers (sinon `types incompatibles`).
 
 ## Exemples
