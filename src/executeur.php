@@ -1,0 +1,52 @@
+<?php
+// Execute une liste d'instructions. $variables est partage par reference.
+function executer($arbre, &$variables)
+{
+    foreach ($arbre as $instruction) {
+        $ligne = $instruction['ligne'];
+        switch ($instruction['type']) {
+            case 'crier':
+                echo evaluer($instruction['expr'], $variables, $ligne) . "\n";
+                break;
+            case 'murmurer':
+                echo evaluer($instruction['expr'], $variables, $ligne);
+                break;
+            case 'licorne':
+                $variables[$instruction['nom']] = evaluer($instruction['expr'], $variables, $ligne);
+                break;
+            case 'galoper':
+                $debut = evaluer($instruction['debut'], $variables, $ligne);
+                $fin = evaluer($instruction['fin'], $variables, $ligne);
+                for ($i = $debut; $i <= $fin; $i++) {
+                    $variables[$instruction['nom']] = $i;
+                    executer($instruction['corps'], $variables);
+                }
+                break;
+            case 'si':
+                $branche = evaluer($instruction['expr'], $variables, $ligne) ? 'alors' : 'sinon';
+                executer($instruction[$branche], $variables);
+                break;
+        }
+    }
+}
+
+// Evalue une expression de 1 mot ou de 3 mots (a op b).
+function evaluer($expr, $variables, $ligne)
+{
+    if (count($expr) === 1) {
+        return valeur($expr[0], $variables, $ligne);
+    }
+    return calculer(valeur($expr[0], $variables, $ligne), $expr[1], valeur($expr[2], $variables, $ligne), $ligne);
+}
+
+// Un mot devient un texte, un entier ou la valeur d'une variable.
+function valeur($mot, $variables, $ligne)
+{
+    if ($mot[0] === '"') {
+        return substr($mot, 1, -1);
+    }
+    if (ctype_digit($mot)) {
+        return (int) $mot;
+    }
+    return $variables[$mot] ?? erreur($ligne, "variable inconnue : $mot");
+}
