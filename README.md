@@ -50,8 +50,6 @@ Règles complètes : `docs/syntaxe.md`.
 
 Chaque test affiche `OK : N cas`, ou la liste des échecs. Une CI GitHub Actions (`.github/workflows/tests.yml`) lance ces tests à chaque push.
 
-Chaque test affiche `OK : N cas`, ou la liste des échecs.
-
 - `tests/testlexer.php` : découpage en mots.
 - `tests/testparser.php` : arbre et erreurs de structure.
 - `tests/testexecuteur.php` : affichage, variables, boucle, condition, modulo, erreurs.
