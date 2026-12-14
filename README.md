@@ -36,7 +36,8 @@ Règles complètes : `docs/syntaxe.md`.
     fichier .uni -> lexer -> parser -> exécuteur
 
 - `src/lexer.php` : découpe le code en lignes et en mots.
-- `src/parser.php` : construit l'arbre d'instructions et vérifie la forme.
+- `src/parser.php` : construit l'arbre d'instructions (blocs, boucle, condition).
+- `src/parserexpr.php` : vérifie les expressions et les noms de variables.
 - `src/executeur.php` et `src/calcul.php` : exécutent et calculent.
 - `src/erreur.php` : erreurs au format `ligne N : message`.
 - `bin/lancer.php` : point d'entrée.
