@@ -40,7 +40,7 @@ Règles complètes : `docs/syntaxe.md`.
 - `src/parser.php` : construit l'arbre d'instructions (blocs, boucle, condition).
 - `src/parserexpr.php` : vérifie les expressions et les noms de variables.
 - `src/executeur.php` et `src/calcul.php` : exécutent et calculent.
-- `src/erreur.php` : erreurs au format `ligne N : message`.
+- `src/erreur.php` : erreurs au format `ligne N : message`, avec la ligne source en dessous.
 - `bin/lancer.php` : point d'entrée.
 
 ## Tests
@@ -49,6 +49,7 @@ Règles complètes : `docs/syntaxe.md`.
     php tests/testparser.php
     php tests/testexecuteur.php
     php tests/testexemples.php
+    php tests/testerreur.php
 
 Chaque test affiche `OK : N cas`, ou la liste des échecs. Une CI GitHub Actions (`.github/workflows/tests.yml`) lance ces tests à chaque push.
 
@@ -56,6 +57,7 @@ Chaque test affiche `OK : N cas`, ou la liste des échecs. Une CI GitHub Actions
 - `tests/testparser.php` : arbre et erreurs de structure.
 - `tests/testexecuteur.php` : affichage, variables, boucle, condition, modulo, erreurs.
 - `tests/testexemples.php` : exemples lancés de bout en bout.
+- `tests/testerreur.php` : extrait de la ligne source dans les messages d'erreur.
 
 ## Limites connues
 

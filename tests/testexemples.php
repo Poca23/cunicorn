@@ -35,7 +35,7 @@ foreach ($cas as [$nom, $attendu]) {
     }
 }
 [$sortie, $erreur, $code] = lancer($GLOBALS['racine'] . '/exemples/erreur.uni');
-if ($sortie !== '' || $erreur !== "ligne 1 : division par zéro\n" || $code !== 1) {
+if ($sortie !== '' || $erreur !== "ligne 1 : division par zéro\n  crier 10 / 0\n" || $code !== 1) {
     echo "ECHEC : erreur et code de sortie\n";
     $echecs++;
 }

@@ -14,10 +14,11 @@ if (!$fichier || !is_file($fichier) || pathinfo($fichier, PATHINFO_EXTENSION) !=
     exit(1);
 }
 
+$texte = file_get_contents($fichier);
 try {
     $variables = [];
-    executer(parser(lexer(file_get_contents($fichier))), $variables);
+    executer(parser(lexer($texte)), $variables);
 } catch (Exception $e) {
-    fwrite(STDERR, $e->getMessage() . "\n");
+    fwrite(STDERR, avecextrait($e->getMessage(), $texte) . "\n");
     exit(1);
 }
