@@ -54,8 +54,9 @@ oui
     ['types incompatibles', 'crier "x" + 1', '', 'ligne 1 : types incompatibles'],
     ['boucle trop longue', "galoper i de 1 a 99999999\nfin", '', 'ligne 1 : boucle trop longue (limite 1000000)'],
     ['bornes texte', "galoper i de \"a\" a \"z\"\nfin", '', 'ligne 1 : types incompatibles'],
-    ['non', "licorne a = 0\ncrier non a", "1\n", null],
-    ['et ou', "licorne a = 1\nlicorne b = 0\ncrier a et b\ncrier a ou b", "\n1\n", null],
+    ['non', "licorne x = 0\ncrier non x", "1\n", null],
+    ['et ou', "licorne x = 1\nlicorne y = 0\ncrier x et y\ncrier x ou y", "\n1\n", null],
+    ['ou faux', "licorne x = 0\nlicorne y = 0\ncrier x ou y", "\n", null],
     ['et texte', 'crier "x" et 1', "1\n", null],
 ];
 
