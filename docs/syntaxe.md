@@ -1,4 +1,4 @@
-# Syntaxe de CUnicorn (version 0.1, brouillon)
+# Syntaxe de CUnicorn (version 0.2, validée)
 
 Fichiers : extension `.cu`. Lancement : `php bin/lancer.php fichier.cu`.
 
@@ -9,27 +9,42 @@ Fichiers : extension `.cu`. Lancement : `php bin/lancer.php fichier.cu`.
 - Commentaire : `#` jusqu'à la fin de la ligne.
 - Mots-clés et noms de variables en minuscules.
 - Nom de variable : lettres minuscules et chiffres, commence par une lettre (`i`, `total2`).
+- Mots réservés (interdits comme noms) : `crier`, `murmurer`, `licorne`, `galoper`, `de`, `a`, `fin`, `si`, `sinon`.
 
 ## Valeurs
 
 - Entier : `0`, `42`.
-- Texte : entre guillemets doubles, `"Hello World"`. Pas de guillemet à l'intérieur (v0.1).
+- Texte : entre guillemets doubles, `"Hello World"`. Pas de guillemet à l'intérieur.
 
-## Opérateurs
+## Expressions
 
-- Calcul : `+ - * / %` (le modulo est `%`).
-- Comparaison : `== != < > <= >=`.
-- Chaque élément est séparé par un espace : `i % 3 == 0`.
+- Une expression est une valeur, une variable, ou **une seule opération** `a op b`.
+- Pas de priorité d'opérateurs, pas de parenthèses : on découpe en plusieurs `licorne`.
+- Chaque élément est séparé par un espace : `i % 3`.
+- Calcul : `+ - * / %` sur les entiers. Le modulo est `%`.
+- `+` accepte aussi texte + texte (concaténation).
+- Texte + nombre, ou texte avec `- * / %` : erreur.
+- Comparaison : `== != < > <= >=`, utilisable dans `si`, entre deux valeurs de même type.
 
 ## Instructions
 
-| Instruction                   | Syntaxe                              | Effet                         |
-| ----------------------------- | ------------------------------------ | ----------------------------- |
-| Affichage + retour à la ligne | `crier valeur`                       | Affiche puis saute une ligne. |
-| Affichage sans retour         | `murmurer valeur`                    | Affiche, sans saut de ligne.  |
-| Variable                      | `licorne x = expression`             | Crée ou modifie `x`.          |
-| Boucle                        | `galoper i de 1 a 100` ... `fin`     | `i` va de 1 à 100 inclus.     |
-| Condition                     | `si condition` ... `sinon` ... `fin` | `sinon` est facultatif.       |
+| Instruction                   | Syntaxe                           | Effet                                      |
+| ----------------------------- | --------------------------------- | ------------------------------------------ |
+| Affichage + retour à la ligne | `crier expression`                | Affiche puis saute une ligne.              |
+| Affichage sans retour         | `murmurer expression`             | Affiche, sans saut de ligne.               |
+| Variable                      | `licorne x = expression`          | Crée ou modifie `x`.                       |
+| Boucle                        | `galoper i de 1 a 100` ... `fin`  | `i` va de 1 à 100 inclus.                  |
+| Condition                     | `si a op b` ... `sinon` ... `fin` | `sinon` est facultatif. Pas de `sinon si`. |
+
+## Erreurs (arrêt immédiat, message sur la sortie d'erreur)
+
+Format : `ligne N : message`.
+
+- `division par zéro` (pour `/` et `%`).
+- `variable inconnue : x`.
+- `fin attendu` (bloc non fermé) ou `fin inattendu` (fin en trop).
+- `types incompatibles` (texte + nombre, etc.).
+- `instruction inconnue : mot`.
 
 ## Exemples
 
@@ -37,11 +52,4 @@ Hello World (`exemples/hello.cu`) :
 
     crier "Hello World"
 
-FizzBuzz (`exemples/fizzbuzz.cu`) : voir l'étape 7.
-
-## Questions ouvertes (étape 2)
-
-- Espace en trop en fin de chaque ligne du FizzBuzz.
-- Pas de `sinon si` : imbrication profonde.
-- `+` entre texte et nombre : convertir ou refuser ?
-- Division par zéro : erreur claire attendue.
+FizzBuzz (`exemples/fizzbuzz.cu`) : écrit à l'étape 7. Sortie exacte, sans espace en fin de ligne.
