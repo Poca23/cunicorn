@@ -1,6 +1,6 @@
 # Syntaxe de CUnicorn (version 0.2, validée)
 
-Fichiers : extension `.cu`. Lancement : `php bin/lancer.php fichier.cu`.
+Fichiers : extension `.uni`. Lancement : `php bin/lancer.php fichier.uni`.
 
 ## Règles générales
 
@@ -48,8 +48,8 @@ Format : `ligne N : message`.
 
 ## Exemples
 
-Hello World (`exemples/hello.cu`) :
+Hello World (`exemples/hello.uni`) :
 
     crier "Hello World"
 
-FizzBuzz (`exemples/fizzbuzz.cu`) : écrit à l'étape 7. Sortie exacte, sans espace en fin de ligne.
+FizzBuzz (`exemples/fizzbuzz.uni`) : écrit à l'étape 7. Sortie exacte, sans espace en fin de ligne.

@@ -11,12 +11,12 @@ Projet d'entraînement : CDA 2026-2027, Claire Naudin.
 
 ## Lancement
 
-    php bin/lancer.php exemples/hello.cu
-    php bin/lancer.php exemples/fizzbuzz.cu
+    php bin/lancer.php exemples/hello.uni
+    php bin/lancer.php exemples/fizzbuzz.uni
 
 ## Le langage en bref
 
-Fichiers `.cu`, une instruction par ligne, blocs fermés par `fin`, commentaires avec `#`.
+Fichiers `.uni`, une instruction par ligne, blocs fermés par `fin`, commentaires avec `#`.
 
     crier "Hello World"
 
@@ -31,7 +31,7 @@ Règles complètes : `docs/syntaxe.md`.
 
 ## Architecture
 
-    fichier .cu -> lexer -> parser -> exécuteur
+    fichier .uni -> lexer -> parser -> exécuteur
 
 - `src/lexer.php` : découpe le code en lignes et en mots.
 - `src/parser.php` : construit l'arbre d'instructions et vérifie la forme.
@@ -43,8 +43,10 @@ Règles complètes : `docs/syntaxe.md`.
 
     php tests/lexer.php
     php tests/parser.php
-    php bin/lancer.php exemples/hello.cu
-    php bin/lancer.php exemples/fizzbuzz.cu
+    php tests/executeur.php
+    php tests/exemples.php
+    php bin/lancer.php exemples/hello.uni
+    php bin/lancer.php exemples/fizzbuzz.uni
 
 ## Limites connues
 
@@ -52,7 +54,7 @@ Règles complètes : `docs/syntaxe.md`.
 - Pas de `sinon si`, pas de fonctions, pas de saisie clavier.
 - `si x` (un seul mot) est accepté par le parser et teste la valeur telle quelle.
 - `crier` d'une comparaison affiche `1` ou rien.
-- Pas de test automatique pour l'exécuteur : il est couvert par les exemples.
+- `tests/executeur.php` teste l'exécuteur ; `tests/exemples.php` couvre les exemples de bout en bout.
 
 ## Sources
 
