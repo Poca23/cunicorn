@@ -1,4 +1,4 @@
-# Syntaxe de CUnicorn (version 0.4, validée)
+# Syntaxe de CUnicorn (version 0.5, validée)
 
 Fichiers : extension `.uni`. Lancement : `php bin/lancer.php fichier.uni`.
 
@@ -40,7 +40,10 @@ Fichiers : extension `.uni`. Lancement : `php bin/lancer.php fichier.uni`.
 
 ## Erreurs (arrêt immédiat, message sur la sortie d'erreur)
 
-Format : `ligne N : message`.
+Format : `ligne N : message`, suivi de la ligne source indentée de 2 espaces :
+
+    ligne 3 : variable inconnue : fantome
+      crier fantome
 
 - `division par zéro` (pour `/` et `%`).
 - `variable inconnue : x`.
