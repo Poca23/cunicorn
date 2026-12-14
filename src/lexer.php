@@ -25,5 +25,3 @@ function lexerligne($ligne)
     }
     return $mots;
 }
-
-exit($echecs ? 1 : 0);

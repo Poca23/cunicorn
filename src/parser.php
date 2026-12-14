@@ -98,5 +98,3 @@ function verifiernom($nom, $ligne)
         erreur($ligne, "nom de variable invalide : $nom");
     }
 }
-
-exit($echecs ? 1 : 0);
