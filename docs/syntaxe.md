@@ -1,4 +1,4 @@
-# Syntaxe de CUnicorn (version 0.2, validée)
+# Syntaxe de CUnicorn (version 0.3, validée)
 
 Fichiers : extension `.uni`. Lancement : `php bin/lancer.php fichier.uni`.
 
@@ -10,6 +10,7 @@ Fichiers : extension `.uni`. Lancement : `php bin/lancer.php fichier.uni`.
 - Mots-clés et noms de variables en minuscules.
 - Nom de variable : lettres minuscules, chiffres et tiret bas, commence par une lettre (`i`, `total_2`).
 - Mots réservés (interdits comme noms) : `crier`, `murmurer`, `licorne`, `galoper`, `de`, `a`, `fin`, `si`, `sinon`.
+- Le lanceur refuse un fichier qui n'existe pas ou qui ne se termine pas par `.uni`. `php bin/lancer.php --aide` affiche l'usage.
 
 ## Valeurs
 
@@ -53,4 +54,4 @@ Hello World (`exemples/hello.uni`) :
 
     crier "Hello World"
 
-FizzBuzz (`exemples/fizzbuzz.uni`) : écrit à l'étape 7. Sortie exacte, sans espace en fin de ligne.
+FizzBuzz (`exemples/fizzbuzz.uni`) : nombres de 1 à 100 séparés par des espaces, retour à la ligne après chaque dizaine, sans espace en fin de ligne.
