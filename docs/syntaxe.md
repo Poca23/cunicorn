@@ -9,7 +9,7 @@ Fichiers : extension `.uni`. Lancement : `php bin/lancer.php fichier.uni`.
 - Commentaire : `#` jusqu'à la fin de la ligne.
 - Mots-clés et noms de variables en minuscules.
 - Nom de variable : lettres minuscules, chiffres et tiret bas, commence par une lettre (`i`, `total_2`).
-- Mots réservés (interdits comme noms) : `crier`, `murmurer`, `licorne`, `galoper`, `de`, `a`, `fin`, `si`, `sinon`, `et`, `ou`, `non`.
+- Mots réservés (interdits comme noms) : `crier`, `murmurer`, `licorne`, `galoper`, `de`, `a`, `fin`, `si`, `sinon`, `et`, `ou`, `non`. Attention : `a` et `de` sont réservés (boucle `galoper i de 1 a 10`), donc `licorne a = 1` est refusé.
 - Le lanceur refuse un fichier qui n'existe pas ou qui ne se termine pas par `.uni`. `php bin/lancer.php --aide` affiche l'usage.
 
 ## Valeurs
