@@ -1,0 +1,9 @@
+# Demande un nombre et dit s'il est pair ou impair.
+murmurer "Entrez un nombre : "
+lire n
+licorne reste = n % 2
+si reste == 0
+  crier "pair"
+sinon
+  crier "impair"
+fin

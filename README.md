@@ -14,6 +14,7 @@ Projet d'entraînement : CDA 2026-2027, Claire Naudin.
     php bin/lancer.php exemples/hello.uni
     php bin/lancer.php exemples/fizzbuzz.uni
     php bin/lancer.php exemples/sinonsi.uni
+    php bin/lancer.php exemples/saisie.uni
     php bin/lancer.php --aide
 
 ## Le langage en bref
@@ -24,6 +25,7 @@ Fichiers `.uni`, une instruction par ligne, blocs fermés par `fin`, commentaire
 
 - `crier x` affiche avec retour à la ligne, `murmurer x` sans.
 - `licorne x = 1` crée ou modifie une variable.
+- `lire x` lit une ligne au clavier dans `x` (entier si chiffres seulement, sinon texte).
 - `galoper i de 1 a 10 ... fin` est une boucle.
 - `si a == b ... sinon si a == c ... sinon ... fin` est une condition. Un seul `fin` ferme toute la chaîne.
 - Opérateurs : `+ - * / %`, comparaisons `== != < > <= >=`.
@@ -41,6 +43,7 @@ Règles complètes : `docs/syntaxe.md`.
 - `src/parserexpr.php` : vérifie les expressions et les noms de variables.
 - `src/executeur.php` et `src/calcul.php` : exécutent et calculent.
 - `src/erreur.php` : erreurs au format `ligne N : message`, avec la ligne source en dessous.
+- `src/entree.php` : lecture d'une ligne au clavier, isolée pour pouvoir être remplacée dans les tests.
 - `bin/lancer.php` : point d'entrée.
 
 ## Tests
@@ -62,7 +65,7 @@ Chaque test affiche `OK : N cas`, ou la liste des échecs. Une CI GitHub Actions
 ## Limites connues
 
 - Entiers et textes uniquement, pas de conversion entre les deux.
-- Pas de fonctions, pas de saisie clavier.
+- Pas de fonctions. La saisie lit une ligne à la fois, sans conversion explicite.
 - `si x` (un seul mot) est accepté par le parser et teste la valeur telle quelle.
 - `crier` d'une comparaison affiche `1` ou rien.
 - Une boucle est limitée à 1 000 000 d'itérations.

@@ -29,6 +29,9 @@ $attendu = [
     ["licorne b = non a\nlicorne c = a et b", '2 instruction(s)'],
     ['licorne et = 1', 'ligne 1 : nom de variable invalide : et'],
     ['crier a b', 'ligne 1 : expression attendue : une valeur, non a, ou a op b'],
+    ["lire x\ncrier x", '2 instruction(s)'],
+    ['lire', 'ligne 1 : nom de variable invalide : '],
+    ['lire x y', 'ligne 1 : forme attendue : lire x'],
 ];
 
 $echecs = 0;
