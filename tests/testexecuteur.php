@@ -52,6 +52,8 @@ oui
     ['division par zéro', 'crier 1 / 0', '', 'ligne 1 : division par zéro'],
     ['variable inconnue', 'crier fantome', '', 'ligne 1 : variable inconnue : fantome'],
     ['types incompatibles', 'crier "x" + 1', '', 'ligne 1 : types incompatibles'],
+    ['boucle trop longue', "galoper i de 1 a 99999999\nfin", '', 'ligne 1 : boucle trop longue (limite 1000000)'],
+    ['bornes texte', "galoper i de \"a\" a \"z\"\nfin", '', 'ligne 1 : types incompatibles'],
 ];
 
 $echecs = 0;

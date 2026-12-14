@@ -1,4 +1,5 @@
 <?php
+const LIMITE = 1000000;
 // Execute une liste d'instructions. $variables est partage par reference.
 function executer($arbre, &$variables)
 {
@@ -17,6 +18,12 @@ function executer($arbre, &$variables)
             case 'galoper':
                 $debut = evaluer($instruction['debut'], $variables, $ligne);
                 $fin = evaluer($instruction['fin'], $variables, $ligne);
+                if (!is_int($debut) || !is_int($fin)) {
+                    erreur($ligne, 'types incompatibles');
+                }
+                if ($fin - $debut >= LIMITE) {
+                    erreur($ligne, 'boucle trop longue (limite ' . LIMITE . ')');
+                }
                 for ($i = $debut; $i <= $fin; $i++) {
                     $variables[$instruction['nom']] = $i;
                     executer($instruction['corps'], $variables);

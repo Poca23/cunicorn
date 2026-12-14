@@ -8,7 +8,7 @@ Fichiers : extension `.uni`. Lancement : `php bin/lancer.php fichier.uni`.
 - Les blocs se ferment avec `fin`. L'indentation est libre (conseil : 2 espaces).
 - Commentaire : `#` jusqu'à la fin de la ligne.
 - Mots-clés et noms de variables en minuscules.
-- Nom de variable : lettres minuscules et chiffres, commence par une lettre (`i`, `total2`).
+- Nom de variable : lettres minuscules, chiffres et tiret bas, commence par une lettre (`i`, `total_2`).
 - Mots réservés (interdits comme noms) : `crier`, `murmurer`, `licorne`, `galoper`, `de`, `a`, `fin`, `si`, `sinon`.
 
 ## Valeurs
@@ -28,13 +28,13 @@ Fichiers : extension `.uni`. Lancement : `php bin/lancer.php fichier.uni`.
 
 ## Instructions
 
-| Instruction                   | Syntaxe                           | Effet                                      |
-| ----------------------------- | --------------------------------- | ------------------------------------------ |
-| Affichage + retour à la ligne | `crier expression`                | Affiche puis saute une ligne.              |
-| Affichage sans retour         | `murmurer expression`             | Affiche, sans saut de ligne.               |
-| Variable                      | `licorne x = expression`          | Crée ou modifie `x`.                       |
-| Boucle                        | `galoper i de 1 a 100` ... `fin`  | `i` va de 1 à 100 inclus.                  |
-| Condition                     | `si a op b` ... `sinon` ... `fin` | `sinon` est facultatif. Pas de `sinon si`. |
+| Instruction                   | Syntaxe                                                 | Effet                                                  |
+| ----------------------------- | ------------------------------------------------------- | ------------------------------------------------------ |
+| Affichage + retour à la ligne | `crier expression`                                      | Affiche puis saute une ligne.                          |
+| Affichage sans retour         | `murmurer expression`                                   | Affiche, sans saut de ligne.                           |
+| Variable                      | `licorne x = expression`                                | Crée ou modifie `x`.                                   |
+| Boucle                        | `galoper i de 1 a 100` ... `fin`                        | `i` va de 1 à 100 inclus.                              |
+| Condition                     | `si a op b` ... `sinon si a op b` ... `sinon` ... `fin` | `sinon si` et `sinon` sont facultatifs. Un seul `fin`. |
 
 ## Erreurs (arrêt immédiat, message sur la sortie d'erreur)
 
@@ -45,6 +45,7 @@ Format : `ligne N : message`.
 - `fin attendu` (bloc non fermé) ou `fin inattendu` (fin en trop).
 - `types incompatibles` (texte + nombre, etc.).
 - `instruction inconnue : mot`.
+- `boucle trop longue (limite 1000000)` : plus de 1 000 000 d'itérations. Les bornes de `galoper` doivent être des entiers (sinon `types incompatibles`).
 
 ## Exemples
 
