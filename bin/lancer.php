@@ -5,7 +5,7 @@ foreach (['erreur', 'lexer', 'parser', 'calcul', 'executeur'] as $module) {
 
 $fichier = $argv[1] ?? null;
 if (!$fichier || !is_file($fichier)) {
-    fwrite(STDERR, "usage : php bin/lancer.php fichier.cu\n");
+    fwrite(STDERR, "usage : php bin/lancer.php fichier.uni\n");
     exit(1);
 }
 

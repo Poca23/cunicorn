@@ -1,9 +1,5 @@
 {
     "files.associations": {
-        "*.cu": "plaintext"
-    },
-    "[plaintext]": {
-        "editor.formatOnSave": false,
-        "editor.formatOnPaste": false
+        "*.uni": "plaintext"
     }
 }
