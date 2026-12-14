@@ -47,7 +47,8 @@ Règles complètes : `docs/syntaxe.md`.
     php tests/testparser.php
     php tests/testexecuteur.php
     php tests/testexemples.php
-    Une CI GitHub Actions (.github/workflows/tests.yml) lance ces tests à chaque push.
+
+Chaque test affiche `OK : N cas`, ou la liste des échecs. Une CI GitHub Actions (`.github/workflows/tests.yml`) lance ces tests à chaque push.
 
 Chaque test affiche `OK : N cas`, ou la liste des échecs.
 
