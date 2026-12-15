@@ -3,6 +3,7 @@
 Un petit langage de programmation interprété, écrit en PHP natif. Léger, précis, robuste, sécurisé, élégant, avec une pointe d'humour.
 
 Projet d'entraînement : CDA 2026-2027, Claire Naudin.
+Version : 1.0.2
 
 ## Prérequis
 
@@ -16,6 +17,7 @@ PHP 8.3 (aucune dépendance, ni Composer ni npm)
     php bin/lancer.php exemples/saisie.uni
     php bin/lancer.php exemples/factorielle.uni
     php bin/lancer.php exemples/tri.uni
+    php bin/lancer.php --ticket exemples/bogue.uni
     php bin/lancer.php --aide
 
 ## Le langage en bref
@@ -42,6 +44,7 @@ Règles complètes : docs/syntaxe.md. Choix de conception : docs/decisions.md.
 - factorielle.uni : factorielle de 5 (120), puis des factorielles de 1 à 10.
 - tri.uni : tri de [4, 8, 2, 7, 5, 3, 1, 2], résultat `1 2 2 3 4 5 7 8`.
 - sinonsi.uni, saisie.uni, erreur.uni : démonstrations.
+- bogue.uni : erreur volontaire à la ligne 3, pour tester les tickets.
 
 ## Architecture
 
@@ -62,8 +65,13 @@ fichier .uni -> lexer -> parser -> exécuteur
     php tests/testexecuteur.php
     php tests/testexemples.php
     php tests/testerreur.php
+    php tests/testticket.php
 
 Chaque test affiche `OK : N cas`, ou la liste des échecs. Une CI GitHub Actions (.github/workflows/tests.yml) lance ces tests à chaque push.
+
+## Tickets
+
+`php bin/lancer.php --ticket fichier.uni` : en cas d'erreur, écrit un ticket dans tickets/ (fichier:ligne, message, extrait, mots-clés, question pour l'agent). Modèle : tickets/modele.md. Règles pour l'agent : AGENTS.md.
 
 ## Limites connues
 
