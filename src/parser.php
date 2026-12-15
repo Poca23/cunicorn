@@ -1,5 +1,5 @@
 <?php
-const RESERVES = ['crier', 'murmurer', 'licorne', 'galoper', 'de', 'a', 'fin', 'si', 'sinon'];
+require_once __DIR__ . '/parserexpr.php';
 
 // Transforme les lignes du lexer en arbre d'instructions.
 function parser($lignes)
@@ -42,6 +42,13 @@ function parserinstruction($lignes, &$position)
         }
         return ['type' => $type, 'ligne' => $ligne, 'nom' => $mots[1], 'expr' => parserexpr(array_slice($mots, 3), $ligne)];
     }
+    if ($type === 'lire') {
+        verifiernom($mots[1] ?? '', $ligne);
+        if (count($mots) !== 2) {
+            erreur($ligne, 'forme attendue : lire x');
+        }
+        return ['type' => $type, 'ligne' => $ligne, 'nom' => $mots[1]];
+    }
     if ($type === 'galoper') {
         verifiernom($mots[1] ?? '', $ligne);
         if (count($mots) !== 6 || $mots[2] !== 'de' || $mots[4] !== 'a') {
@@ -52,14 +59,9 @@ function parserinstruction($lignes, &$position)
         return ['type' => $type, 'ligne' => $ligne, 'nom' => $mots[1], 'debut' => [$mots[3]], 'fin' => [$mots[5]], 'corps' => $corps];
     }
     if ($type === 'si') {
-        $alors = parserbloc($lignes, $position, true);
-        $sinon = [];
-        if (($lignes[$position]['mots'][0] ?? '') === 'sinon') {
-            $position++;
-            $sinon = parserbloc($lignes, $position, true);
-        }
+        $instruction = parsersi($lignes, $position, $mots, $ligne);
         parserfin($lignes, $position);
-        return ['type' => $type, 'ligne' => $ligne, 'expr' => parserexpr(array_slice($mots, 1), $ligne), 'alors' => $alors, 'sinon' => $sinon];
+        return $instruction;
     }
     erreur($ligne, "instruction inconnue : $type");
 }
@@ -73,18 +75,17 @@ function parserfin($lignes, &$position)
     $position++;
 }
 
-// Une expression : 1 mot, ou 3 mots (a op b).
-function parserexpr($mots, $ligne)
+// Lit "si", puis "sinon si" (un si imbrique dans le sinon) ou "sinon". Ne consomme pas le fin.
+function parsersi($lignes, &$position, $mots, $ligne)
 {
-    if (count($mots) !== 1 && count($mots) !== 3) {
-        erreur($ligne, 'expression attendue : une valeur ou a op b');
+    $expr = parserexpr(array_slice($mots, 1), $ligne);
+    $alors = parserbloc($lignes, $position, true);
+    $sinon = [];
+    if (($lignes[$position]['mots'][0] ?? '') === 'sinon') {
+        ['ligne' => $ligne2, 'mots' => $mots2] = $lignes[$position++];
+        $sinon = ($mots2[1] ?? '') === 'si'
+            ? [parsersi($lignes, $position, array_slice($mots2, 1), $ligne2)]
+            : parserbloc($lignes, $position, true);
     }
-    return $mots;
-}
-
-function verifiernom($nom, $ligne)
-{
-    if (!preg_match('/^[a-z][a-z0-9]*$/', $nom) || in_array($nom, RESERVES)) {
-        erreur($ligne, "nom de variable invalide : $nom");
-    }
+    return ['type' => 'si', 'ligne' => $ligne, 'expr' => $expr, 'alors' => $alors, 'sinon' => $sinon];
 }

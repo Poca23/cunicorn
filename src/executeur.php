@@ -1,4 +1,7 @@
 <?php
+require_once __DIR__ . '/entree.php';
+
+const LIMITE = 1000000;
 // Execute une liste d'instructions. $variables est partage par reference.
 function executer($arbre, &$variables)
 {
@@ -14,9 +17,19 @@ function executer($arbre, &$variables)
             case 'licorne':
                 $variables[$instruction['nom']] = evaluer($instruction['expr'], $variables, $ligne);
                 break;
+            case 'lire':
+                $saisie = lireentree() ?? erreur($ligne, 'fin de saisie');
+                $variables[$instruction['nom']] = ctype_digit($saisie) ? (int) $saisie : $saisie;
+                break;
             case 'galoper':
                 $debut = evaluer($instruction['debut'], $variables, $ligne);
                 $fin = evaluer($instruction['fin'], $variables, $ligne);
+                if (!is_int($debut) || !is_int($fin)) {
+                    erreur($ligne, 'types incompatibles');
+                }
+                if ($fin - $debut >= LIMITE) {
+                    erreur($ligne, 'boucle trop longue (limite ' . LIMITE . ')');
+                }
                 for ($i = $debut; $i <= $fin; $i++) {
                     $variables[$instruction['nom']] = $i;
                     executer($instruction['corps'], $variables);
@@ -30,11 +43,14 @@ function executer($arbre, &$variables)
     }
 }
 
-// Evalue une expression de 1 mot ou de 3 mots (a op b).
+// Evalue une expression de 1 mot, "non x" (2 mots) ou "a op b" (3 mots).
 function evaluer($expr, $variables, $ligne)
 {
     if (count($expr) === 1) {
         return valeur($expr[0], $variables, $ligne);
+    }
+    if (count($expr) === 2) {
+        return !valeur($expr[1], $variables, $ligne);
     }
     return calculer(valeur($expr[0], $variables, $ligne), $expr[1], valeur($expr[2], $variables, $ligne), $ligne);
 }

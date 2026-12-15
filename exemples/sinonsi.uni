@@ -1,0 +1,10 @@
+# Classe un nombre avec sinon si.
+licorne n = 15
+licorne r = n % 5
+si r == 0
+  crier "multiple de 5"
+sinon si n == 1
+  crier "un"
+sinon
+  crier "autre"
+fin
