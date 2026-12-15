@@ -30,10 +30,15 @@ for ($k = 1; $k <= 10; $k++) {
     $attenduFactorielle .= $f . "\n";
 }
 
+$donnees = [4, 8, 2, 7, 5, 3, 1, 2];
+sort($donnees);
+$attenduTri = implode(' ', $donnees) . "\n";
+
 $cas = [
     ['hello.uni', "Hello World\n"],
     ['fizzbuzz.uni', $attenduFizzbuzz],
     ['factorielle.uni', $attenduFactorielle],
+    ['tri.uni', $attenduTri],
 ];
 $echecs = 0;
 foreach ($cas as [$nom, $attendu]) {
@@ -48,5 +53,5 @@ if ($sortie !== '' || $erreur !== "ligne 1 : division par zéro\n  crier 10 / 0\
     echo "ECHEC : erreur et code de sortie\n";
     $echecs++;
 }
-echo $echecs ? "$echecs echec(s)\n" : "OK : 4 cas\n";
+echo $echecs ? "$echecs echec(s)\n" : "OK : 5 cas\n";
 exit($echecs ? 1 : 0);

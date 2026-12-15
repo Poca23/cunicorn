@@ -1,0 +1,62 @@
+# Tri a bulles de [4, 8, 2, 7, 5, 3, 1, 2], sans listes.
+licorne v1 = 4
+licorne v2 = 8
+licorne v3 = 2
+licorne v4 = 7
+licorne v5 = 5
+licorne v6 = 3
+licorne v7 = 1
+licorne v8 = 2
+galoper passe de 1 a 7
+  si v1 > v2
+    licorne t = v1
+    licorne v1 = v2
+    licorne v2 = t
+  fin
+  si v2 > v3
+    licorne t = v2
+    licorne v2 = v3
+    licorne v3 = t
+  fin
+  si v3 > v4
+    licorne t = v3
+    licorne v3 = v4
+    licorne v4 = t
+  fin
+  si v4 > v5
+    licorne t = v4
+    licorne v4 = v5
+    licorne v5 = t
+  fin
+  si v5 > v6
+    licorne t = v5
+    licorne v5 = v6
+    licorne v6 = t
+  fin
+  si v6 > v7
+    licorne t = v6
+    licorne v6 = v7
+    licorne v7 = t
+  fin
+  si v7 > v8
+    licorne t = v7
+    licorne v7 = v8
+    licorne v8 = t
+  fin
+fin
+murmurer v1
+murmurer " "
+murmurer v2
+murmurer " "
+murmurer v3
+murmurer " "
+murmurer v4
+murmurer " "
+murmurer v5
+murmurer " "
+murmurer v6
+murmurer " "
+murmurer v7
+murmurer " "
+murmurer v8
+crier ""
