@@ -1,0 +1,71 @@
+# Décisions de conception
+
+Chaque décision : contexte, choix, alternative écartée, raison.
+Sources : commits (`git log`), échanges avec le LLM résumés à la main. Pas de tickets (trop lourds pour un projet seul).
+
+## 1. PHP natif
+
+- Contexte : choisir la technologie de l'interpréteur.
+- Choix : PHP 8.3 sans Composer ni npm.
+- Alternative écartée : framework ou bibliothèque de parsing.
+- Raison : zéro dépendance, code simple, lisible en entier.
+
+## 2. Langage interprété
+
+- Contexte : exécuter les fichiers .uni.
+- Choix : interprétation directe de l'arbre.
+- Alternative écartée : compilation.
+- Raison : moins de code, retour immédiat.
+
+## 3. Syntaxe écrite avant le code
+
+- Contexte : consigne de l'exercice.
+- Choix : docs/syntaxe.md (v0.6) challengée par le LLM, validée avant tout code.
+- Alternative écartée : coder d'abord.
+- Raison : éviter les retours en arrière.
+
+## 4. Lexer, parser, exécuteur séparés
+
+- Contexte : architecture imposée.
+- Choix : un fichier par rôle.
+- Alternative écartée : un seul fichier.
+- Raison : lisibilité, tests ciblés, limite de 100 lignes.
+
+## 5. Parser scindé en parserexpr.php
+
+- Contexte : parser.php approchait 100 lignes.
+- Choix : expressions et noms de variables dans parserexpr.php.
+- Alternative écartée : fichier de plus de 100 lignes.
+- Raison : respecter la règle des 100 lignes.
+
+## 6. Extension .uni
+
+- Contexte : nom des fichiers du langage.
+- Choix : .uni.
+- Alternative écartée : .cuni.
+- Raison : plus court, plus simple à retenir.
+
+## 7. Entiers et textes seulement
+
+- Contexte : périmètre minimal du langage.
+- Choix : deux types, sans conversion.
+- Alternative écartée : types supplémentaires.
+- Raison : suffisant pour Hello World et FizzBuzz.
+
+## 8. Tri sur 8 variables (option A)
+
+- Contexte : trier [4, 8, 2, 7, 5, 3, 1, 2] sans listes.
+- Choix : tri écrit à la main, 8 variables.
+- Alternative écartée : listes immédiates.
+- Raison : livrer la v1.0 avec les exercices du formateur. Les listes viennent en E6, avec le tri de 1 et 3 tableaux (cas 1bis).
+
+## 9. Mots a et de réservés
+
+- Contexte : syntaxe `galoper i de 1 a 10`.
+- Choix : a et de ne peuvent pas être des noms de variables.
+- Alternative écartée : les laisser libres.
+- Raison : parser plus simple, pas d'ambiguïté.
+
+## Piste personnelle
+
+L'agent devrait pouvoir consulter l'historique des fichiers, la documentation et ses évolutions, ainsi que les commits (s'ils sont assez détaillés). La recherche dans l'historique doit être ciblée par mots-clés et économe.
