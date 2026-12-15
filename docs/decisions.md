@@ -1,7 +1,7 @@
 # Décisions de conception
 
 Chaque décision : contexte, choix, alternative écartée, raison.
-Sources : commits (`git log`), échanges avec le LLM résumés à la main. Pas de tickets (trop lourds pour un projet seul).
+Sources : commits (`git log`), échanges avec le LLM résumés à la main, tickets générés par `--ticket` (dossier tickets/).
 
 ## 1. PHP natif
 
@@ -65,6 +65,20 @@ Sources : commits (`git log`), échanges avec le LLM résumés à la main. Pas d
 - Choix : a et de ne peuvent pas être des noms de variables.
 - Alternative écartée : les laisser libres.
 - Raison : parser plus simple, pas d'ambiguïté.
+
+## 10. Ticket généré à la demande
+
+- Contexte : retrouver le « pourquoi » d'un problème sans chercher à l'aveugle.
+- Choix : `php bin/lancer.php --ticket fichier.uni` écrit tickets/AAAA-MM-JJ-nom-lN.md (fichier, ligne, mots-clés, question).
+- Alternative écartée : ticket automatique à chaque erreur.
+- Raison : pas de fichiers parasites ni de boucle. L'automatique est une piste ultérieure, avec garde-fous.
+
+## 11. AGENTS.md court
+
+- Contexte : donner à l'agent les règles et la méthode de recherche.
+- Choix : un fichier à la racine, avec commandes et consigne « ticket + mots-clés + zone ».
+- Alternative écartée : règles dispersées dans README.md.
+- Raison : un seul endroit à lire pour l'agent.
 
 ## Principe éco
 
