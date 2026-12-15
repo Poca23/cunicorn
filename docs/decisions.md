@@ -66,6 +66,9 @@ Sources : commits (`git log`), échanges avec le LLM résumés à la main. Pas d
 - Alternative écartée : les laisser libres.
 - Raison : parser plus simple, pas d'ambiguïté.
 
-## Piste personnelle
+## Principe éco
 
-L'agent devrait pouvoir consulter l'historique des fichiers, la documentation et ses évolutions, ainsi que les commits (s'ils sont assez détaillés). La recherche dans l'historique doit être ciblée par mots-clés et économe.
+- Éco-code : nomenclature stricte (noms en minuscules, un rôle par fichier, 100 lignes maximum), le moins de code possible.
+- Éco-documentation : une décision tient en 4 lignes (contexte, choix, alternative écartée, raison).
+- Éco-intelligence : l'historique (git log -S mot, git log --follow fichier) n'est consulté que pour une question de code précise, avec ses mots-clés. Sans question, pas de recherche. L'agent doit pouvoir retrouver l'évolution d'un fichier, de la documentation et des commits, à condition qu'ils soient assez détaillés.
+- Éco-performance : réponse structurée, précise, organisée, avec le où et le comment.
