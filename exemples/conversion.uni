@@ -1,0 +1,7 @@
+# Conversion : entier x et texte x
+murmurer "Ton age ? "
+lire age
+entier age
+licorne suivant = age + 1
+texte suivant
+crier "L'an prochain : " + suivant
