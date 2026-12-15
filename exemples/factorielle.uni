@@ -1,0 +1,14 @@
+# Factorielle de 5, puis de 1 a 10.
+licorne n = 5
+licorne f = 1
+galoper i de 1 a n
+  licorne f = f * i
+fin
+crier f
+galoper k de 1 a 10
+  licorne f = 1
+  galoper i de 1 a k
+    licorne f = f * i
+  fin
+  crier f
+fin

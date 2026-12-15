@@ -1,5 +1,7 @@
 .env
 *.zip
 *.log
-# .vscode/
-.idea/
+.vscode/
+
+docs/feuille_de_route/
+docs/links

@@ -1,0 +1,18 @@
+name: tests
+on:
+  push:
+    branches: [main, develop, "feature/**", "fix/**", "release/**"]
+  pull_request:
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+      - run: php tests/testlexer.php
+      - run: php tests/testerreur.php
+      - run: php tests/testparser.php
+      - run: php tests/testexecuteur.php
+      - run: php tests/testexemples.php
