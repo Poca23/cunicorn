@@ -1,13 +1,12 @@
 # CUnicorn
 
-Un petit langage de programmation interprété, écrit en PHP natif.
-Léger, précis, robuste, sécurisé, élégant, avec une pointe d'humour.
+Un petit langage de programmation interprété, écrit en PHP natif. Léger, précis, robuste, sécurisé, élégant, avec une pointe d'humour.
 
 Projet d'entraînement : CDA 2026-2027, Claire Naudin.
 
 ## Prérequis
 
-- PHP 8.3 (aucune dépendance, ni Composer ni npm)
+PHP 8.3 (aucune dépendance, ni Composer ni npm)
 
 ## Lancement
 
@@ -15,36 +14,46 @@ Projet d'entraînement : CDA 2026-2027, Claire Naudin.
     php bin/lancer.php exemples/fizzbuzz.uni
     php bin/lancer.php exemples/sinonsi.uni
     php bin/lancer.php exemples/saisie.uni
+    php bin/lancer.php exemples/factorielle.uni
+    php bin/lancer.php exemples/tri.uni
     php bin/lancer.php --aide
 
 ## Le langage en bref
 
-Fichiers `.uni`, une instruction par ligne, blocs fermés par `fin`, commentaires avec `#`.
+Fichiers .uni, une instruction par ligne, blocs fermés par `fin`, commentaires avec `#`.
 
     crier "Hello World"
 
 - `crier x` affiche avec retour à la ligne, `murmurer x` sans.
 - `licorne x = 1` crée ou modifie une variable.
-- `lire x` lit une ligne au clavier dans `x` (entier si chiffres seulement, sinon texte).
+- `lire x` lit une ligne au clavier dans x (entier si chiffres seulement, sinon texte).
 - `galoper i de 1 a 10 ... fin` est une boucle.
 - `si a == b ... sinon si a == c ... sinon ... fin` est une condition. Un seul `fin` ferme toute la chaîne.
 - Opérateurs : `+ - * / %`, comparaisons `== != < > <= >=`.
 - Une seule opération par expression : `licorne r = i % 3`, puis `si r == 0`.
 - Logique : `a et b`, `a ou b`, `non a`.
 
-Règles complètes : `docs/syntaxe.md`.
+Règles complètes : docs/syntaxe.md. Choix de conception : docs/decisions.md.
+
+## Exemples
+
+- hello.uni : Hello World.
+- fizzbuzz.uni : de 1 à 100, par lignes de 10.
+- factorielle.uni : factorielle de 5 (120), puis des factorielles de 1 à 10.
+- tri.uni : tri de [4, 8, 2, 7, 5, 3, 1, 2], résultat `1 2 2 3 4 5 7 8`.
+- sinonsi.uni, saisie.uni, erreur.uni : démonstrations.
 
 ## Architecture
 
-    fichier .uni -> lexer -> parser -> exécuteur
+fichier .uni -> lexer -> parser -> exécuteur
 
-- `src/lexer.php` : découpe le code en lignes et en mots.
-- `src/parser.php` : construit l'arbre d'instructions (blocs, boucle, condition).
-- `src/parserexpr.php` : vérifie les expressions et les noms de variables.
-- `src/executeur.php` et `src/calcul.php` : exécutent et calculent.
-- `src/erreur.php` : erreurs au format `ligne N : message`, avec la ligne source en dessous.
-- `src/entree.php` : lecture d'une ligne au clavier, isolée pour pouvoir être remplacée dans les tests.
-- `bin/lancer.php` : point d'entrée.
+- src/lexer.php : découpe le code en lignes et en mots.
+- src/parser.php : construit l'arbre d'instructions (blocs, boucle, condition).
+- src/parserexpr.php : vérifie les expressions et les noms de variables.
+- src/executeur.php et src/calcul.php : exécutent et calculent.
+- src/erreur.php : erreurs au format `ligne N : message`, avec la ligne source en dessous.
+- src/entree.php : lecture d'une ligne au clavier, isolée pour être remplacée dans les tests.
+- bin/lancer.php : point d'entrée.
 
 ## Tests
 
@@ -54,21 +63,17 @@ Règles complètes : `docs/syntaxe.md`.
     php tests/testexemples.php
     php tests/testerreur.php
 
-Chaque test affiche `OK : N cas`, ou la liste des échecs. Une CI GitHub Actions (`.github/workflows/tests.yml`) lance ces tests à chaque push.
-
-- `tests/testlexer.php` : découpage en mots.
-- `tests/testparser.php` : arbre et erreurs de structure.
-- `tests/testexecuteur.php` : affichage, variables, boucle, condition, modulo, erreurs.
-- `tests/testexemples.php` : exemples lancés de bout en bout.
-- `tests/testerreur.php` : extrait de la ligne source dans les messages d'erreur.
+Chaque test affiche `OK : N cas`, ou la liste des échecs. Une CI GitHub Actions (.github/workflows/tests.yml) lance ces tests à chaque push.
 
 ## Limites connues
 
 - Entiers et textes uniquement, pas de conversion entre les deux.
-- Pas de fonctions. La saisie lit une ligne à la fois, sans conversion explicite.
-- `si x` (un seul mot) est accepté par le parser et teste la valeur telle quelle.
-- `crier` d'une comparaison affiche `1` ou rien.
+- Pas de listes ni de fonctions. Le tri est écrit à la main sur 8 variables ; le tri de 1 et 3 tableaux (cas 1bis) est prévu avec les listes (v1.1).
+- La saisie lit une ligne à la fois.
+- `si x` (un seul mot) teste la valeur telle quelle.
+- `crier` d'une comparaison affiche 1 ou rien.
 - Une boucle est limitée à 1 000 000 d'itérations.
+- Les mots `a` et `de` sont réservés.
 
 ## Sources
 
