@@ -67,6 +67,10 @@ oui
     ['lire texte', "lire x\ncrier x", "bob\n", null, 'bob'],
     ['lire vide', "lire x\ncrier x", "\n", null, ''],
     ['lire fin de saisie', 'lire x', '', 'ligne 1 : fin de saisie', null],
+    ['entier depuis texte', "licorne x = \"42\"\nentier x\ncrier x + 1", "43\n", null],
+    ['texte depuis entier', "licorne x = 42\ntexte x\ncrier x + \"!\"", "42!\n", null],
+    ['entier impossible', "licorne x = \"abc\"\nentier x", '', 'ligne 2 : conversion impossible : abc'],
+    ['entier inconnu', 'entier fantome', '', 'ligne 1 : variable inconnue : fantome'],
 ];
 
 $echecs = 0;
