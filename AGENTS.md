@@ -2,23 +2,57 @@
 
 ## Projet
 
-CUnicorn, langage interprété en PHP 8.3 natif (sans Composer ni npm). Voir README.md et docs/decisions.md.
+CUnicorn est un petit langage de programmation interprété, avec un ton léger et une pointe d'humour. Un fichier `.uni` contient des instructions (afficher, créer une variable, boucler, tester une condition, lire une saisie). Le programme PHP lit ce fichier et l'exécute. Projet d'entraînement CDA 2026-2027. Détails : README.md, docs/syntaxe.md, docs/decisions.md.
+
+## Architecture technique
+
+- Langage : PHP 8.3 natif. Aucune dépendance. composer.json ne contient que l'alias `composer test`.
+- Flux : fichier .uni -> lexer -> parser -> exécuteur.
+- Types du langage : entiers et textes, sans conversion (jusqu'à l'ajout de la conversion).
+- Erreurs : format `ligne N : message`, avec la ligne source en dessous.
+
+## Dossiers
+
+- bin/ : lancer.php, point d'entrée.
+- src/ : lexer, parser, parserexpr, executeur, calcul, erreur, entree, ticket (.php).
+- exemples/ : programmes .uni.
+- tests/ : un fichier test\*.php par module ou par exemple.
+- scripts/ : tests.php, lance tous les tests.
+- docs/ : syntaxe.md (la syntaxe du langage), decisions.md (le « pourquoi »).
+- tickets/ : modele.md, exemples de tickets.
+
+## Commandes
+
+- Tous les tests : php scripts/tests.php (ou composer test). Attendu : « Tous les tests sont OK ».
+- Un seul test : php tests/testlexer.php (idem pour les autres).
+- Lancer un programme : php bin/lancer.php exemples/hello.uni
+- Ticket : php bin/lancer.php --ticket exemples/bogue.uni (écrit dans tickets/)
+- Aide : php bin/lancer.php --aide
+
+## Méthodologie pour toute nouvelle fonctionnalité
+
+1. Syntaxe d'abord : la décrire dans docs/syntaxe.md et la faire valider.
+2. Test d'abord : ajouter les cas dans le fichier tests/ concerné (ou un nouveau tests/testxxx.php), avec le résultat attendu.
+3. Code : le moins possible, simple, une fonction par rôle.
+4. Nommage : noms de fichiers, fonctions et variables en minuscules, sans tiret bas dans les fonctions (ex. lexerligne, parserexpr).
+5. Taille : 100 lignes maximum par fichier ; si un fichier approche, le découper.
+6. Documentation dans le code : un commentaire d'une ligne au-dessus de chaque fonction.
+7. Exemple : un programme dans exemples/ si la fonctionnalité est visible.
+8. Vérifier : php scripts/tests.php doit rester vert.
+9. Documenter : une décision de 4 lignes dans docs/decisions.md (contexte, choix, alternative écartée, raison), puis mettre à jour README.md.
+10. Source citée pour tout code copié.
 
 ## Règles impératives
 
 - Être très précis sur le où, le comment et le pourquoi.
 - Attendre la validation avant de passer à l'étape suivante.
-- Code robuste, propre, modulaire, simple, le moins possible. 100 lignes maximum par fichier, noms en minuscules.
-
-## Commandes
-
-- Tests : php tests/testlexer.php, testparser.php, testexecuteur.php, testexemples.php, testerreur.php, testticket.php
-- Lancer : php bin/lancer.php exemples/hello.uni
-- Ticket : php bin/lancer.php --ticket exemples/bogue.uni (écrit dans tickets/)
+- Code robuste, propre, modulaire, simple, le moins possible.
+- Ne pas supposer le contenu d'un fichier non vu : le demander.
+- Pour tout fichier existant modifié, renvoyer le fichier complet.
 
 ## Git
 
-GitFlow : une branche feature/ ou fix/ par étape depuis develop, commits simples en anglais.
+GitFlow : une branche feature/ ou fix/ par étape depuis develop, commits simples en anglais, fusion avec --no-ff.
 
 ## Répondre à « pourquoi a-t-on fait comme ça ? »
 
