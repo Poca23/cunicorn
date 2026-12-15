@@ -18,7 +18,7 @@ CUnicorn est un petit langage de programmation interprété, avec un ton léger 
 - exemples/ : programmes .uni.
 - tests/ : un fichier test\*.php par module ou par exemple.
 - scripts/ : tests.php, lance tous les tests.
-- docs/ : syntaxe.md (la syntaxe du langage), decisions.md (le « pourquoi »).
+- docs/ : syntaxe.md (la syntaxe du langage), decisions.md (index) et decisions/ (le « pourquoi »).
 - tickets/ : modele.md, exemples de tickets.
 - À ne pas lire : docs/feuille_de_route/ et docs/links/ (notes personnelles, ignorées par Git).
 
@@ -58,7 +58,7 @@ GitFlow : une branche feature/ ou fix/ par étape depuis develop, commits simple
 ## Répondre à « pourquoi a-t-on fait comme ça ? »
 
 1. Partir d'un ticket (tickets/) ou d'une question avec mots-clés et fichier.
-2. Lire d'abord docs/decisions.md.
+2. Lire d'abord l'index docs/decisions.md, puis le seul fichier de docs/decisions/ concerné.
 3. Chercher dans l'historique seulement avec les mots-clés et la zone du ticket :
    git log -S<mot> -- <fichier ou dossier>
    git log --follow <fichier>
