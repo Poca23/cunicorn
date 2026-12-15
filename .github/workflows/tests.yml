@@ -11,9 +11,4 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: "8.3"
-      - run: php tests/testlexer.php
-      - run: php tests/testerreur.php
-      - run: php tests/testparser.php
-      - run: php tests/testexecuteur.php
-      - run: php tests/testexemples.php
-      - run: php tests/testticket.php
+      - run: php scripts/tests.php

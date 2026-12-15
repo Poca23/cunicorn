@@ -43,3 +43,4 @@ foreach ($attendu as [$code, $resultat]) {
     }
 }
 echo $echecs ? "$echecs echec(s)\n" : "OK : " . count($attendu) . " cas\n";
+exit($echecs ? 1 : 0);
