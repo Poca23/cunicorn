@@ -1,0 +1,7 @@
+{
+    "name": "poca23/cunicorn",
+    "description": "CUnicorn, langage interprete en PHP natif",
+    "scripts": {
+        "test": "php scripts/tests.php"
+    }
+}
