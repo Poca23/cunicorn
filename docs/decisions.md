@@ -20,7 +20,7 @@ Sources : commits (`git log`), échanges avec le LLM résumés à la main, ticke
 ## 3. Syntaxe écrite avant le code
 
 - Contexte : consigne de l'exercice.
-- Choix : docs/syntaxe.md (v0.6) challengée par le LLM, validée avant tout code.
+- Choix : docs/syntaxe.md challengée par le LLM, validée avant tout code (v0.6, puis v0.7 pour la conversion).
 - Alternative écartée : coder d'abord.
 - Raison : éviter les retours en arrière.
 
@@ -48,7 +48,7 @@ Sources : commits (`git log`), échanges avec le LLM résumés à la main, ticke
 ## 7. Entiers et textes seulement
 
 - Contexte : périmètre minimal du langage.
-- Choix : deux types, sans conversion.
+- Choix : deux types (conversion ajoutée en v0.7, voir la décision 12).
 - Alternative écartée : types supplémentaires.
 - Raison : suffisant pour Hello World et FizzBuzz.
 
@@ -73,12 +73,26 @@ Sources : commits (`git log`), échanges avec le LLM résumés à la main, ticke
 - Alternative écartée : ticket automatique à chaque erreur.
 - Raison : pas de fichiers parasites ni de boucle. L'automatique est une piste ultérieure, avec garde-fous.
 
-## 11. AGENTS.md court
+## 11. AGENTS.md
 
 - Contexte : donner à l'agent les règles et la méthode de recherche.
-- Choix : un fichier à la racine, avec commandes et consigne « ticket + mots-clés + zone ».
+- Choix : un fichier à la racine (projet, architecture, dossiers, méthode, commandes), avec la consigne « ticket + mots-clés + zone » et la liste des dossiers à ne pas lire.
 - Alternative écartée : règles dispersées dans README.md.
 - Raison : un seul endroit à lire pour l'agent.
+
+## 12. Conversion entier et texte
+
+- Contexte : retour de l'enseignant, vérifier que AGENTS.md est lu par l'agent.
+- Choix : instructions `entier x` et `texte x`, conversion sur place, erreur `conversion impossible` si le texte n'est pas un nombre. Mots réservés.
+- Alternative écartée : `licorne n = entier t` (expression à 4 mots, parserexpr à étendre).
+- Raison : le moins de code, même forme que `lire x`, un seul bloc dans le parser.
+
+## 13. Script de tests unique
+
+- Contexte : six commandes de test séparées, retour de l'enseignant.
+- Choix : scripts/tests.php lance tout ; composer.json ne contient que l'alias `composer test`.
+- Alternative écartée : dépendre de Composer ou de PHPUnit.
+- Raison : zéro dépendance, la CI et le ZIP n'exigent pas Composer.
 
 ## Principe éco
 

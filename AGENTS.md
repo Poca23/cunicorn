@@ -2,13 +2,13 @@
 
 ## Projet
 
-CUnicorn est un petit langage de programmation interprété, avec un ton léger et une pointe d'humour. Un fichier `.uni` contient des instructions (afficher, créer une variable, boucler, tester une condition, lire une saisie). Le programme PHP lit ce fichier et l'exécute. Projet d'entraînement CDA 2026-2027. Détails : README.md, docs/syntaxe.md, docs/decisions.md.
+CUnicorn est un petit langage de programmation interprété, avec un ton léger et une pointe d'humour. Un fichier `.uni` contient des instructions (afficher, créer une variable, boucler, tester une condition, lire une saisie, convertir). Le programme PHP lit ce fichier et l'exécute. Projet d'entraînement CDA 2026-2027. Détails : README.md, docs/syntaxe.md, docs/decisions.md.
 
 ## Architecture technique
 
 - Langage : PHP 8.3 natif. Aucune dépendance. composer.json ne contient que l'alias `composer test`.
 - Flux : fichier .uni -> lexer -> parser -> exécuteur.
-- Types du langage : entiers et textes, sans conversion (jusqu'à l'ajout de la conversion).
+- Types du langage : entiers et textes, avec conversion `entier x` et `texte x`.
 - Erreurs : format `ligne N : message`, avec la ligne source en dessous.
 
 ## Dossiers
@@ -20,6 +20,7 @@ CUnicorn est un petit langage de programmation interprété, avec un ton léger 
 - scripts/ : tests.php, lance tous les tests.
 - docs/ : syntaxe.md (la syntaxe du langage), decisions.md (le « pourquoi »).
 - tickets/ : modele.md, exemples de tickets.
+- À ne pas lire : docs/feuille_de_route/ et docs/links/ (notes personnelles, ignorées par Git).
 
 ## Commandes
 
@@ -32,9 +33,9 @@ CUnicorn est un petit langage de programmation interprété, avec un ton léger 
 ## Méthodologie pour toute nouvelle fonctionnalité
 
 1. Syntaxe d'abord : la décrire dans docs/syntaxe.md et la faire valider.
-2. Test d'abord : ajouter les cas dans le fichier tests/ concerné (ou un nouveau tests/testxxx.php), avec le résultat attendu.
+2. Test d'abord : ajouter les cas dans le fichier tests/ concerné (ou un nouveau tests/testxxx.php), avec le résultat attendu. Le test doit d'abord échouer.
 3. Code : le moins possible, simple, une fonction par rôle.
-4. Nommage : noms de fichiers, fonctions et variables en minuscules, sans tiret bas dans les fonctions (ex. lexerligne, parserexpr).
+4. Nommage : noms de fichiers, fonctions et variables PHP en minuscules, sans tiret bas dans les noms de fonctions (ex. lexerligne, parserexpr).
 5. Taille : 100 lignes maximum par fichier ; si un fichier approche, le découper.
 6. Documentation dans le code : un commentaire d'une ligne au-dessus de chaque fonction.
 7. Exemple : un programme dans exemples/ si la fonctionnalité est visible.
@@ -45,7 +46,7 @@ CUnicorn est un petit langage de programmation interprété, avec un ton léger 
 ## Règles impératives
 
 - Être très précis sur le où, le comment et le pourquoi.
-- Attendre la validation avant de passer à l'étape suivante.
+- Attendre la validation avant de passer à l'étape suivante, sans modifier de fichier avant.
 - Code robuste, propre, modulaire, simple, le moins possible.
 - Ne pas supposer le contenu d'un fichier non vu : le demander.
 - Pour tout fichier existant modifié, renvoyer le fichier complet.

@@ -8,7 +8,7 @@ Version : 1.0.2
 
 ## Prérequis
 
-PHP 8.3 (aucune dépendance, ni Composer ni npm)
+PHP 8.3 (aucune dépendance). Composer est facultatif : il sert seulement d'alias pour `composer test`.
 
 ## Lancement
 
@@ -16,6 +16,7 @@ PHP 8.3 (aucune dépendance, ni Composer ni npm)
     php bin/lancer.php exemples/fizzbuzz.uni
     php bin/lancer.php exemples/sinonsi.uni
     php bin/lancer.php exemples/saisie.uni
+    php bin/lancer.php exemples/conversion.uni
     php bin/lancer.php exemples/factorielle.uni
     php bin/lancer.php exemples/tri.uni
     php bin/lancer.php --ticket exemples/bogue.uni
@@ -30,6 +31,7 @@ Fichiers .uni, une instruction par ligne, blocs fermés par `fin`, commentaires 
 - `crier x` affiche avec retour à la ligne, `murmurer x` sans.
 - `licorne x = 1` crée ou modifie une variable.
 - `lire x` lit une ligne au clavier dans x (entier si chiffres seulement, sinon texte).
+- `entier x` et `texte x` convertissent la variable x (erreur si le texte n'est pas un nombre).
 - `galoper i de 1 a 10 ... fin` est une boucle.
 - `si a == b ... sinon si a == c ... sinon ... fin` est une condition. Un seul `fin` ferme toute la chaîne.
 - Opérateurs : `+ - * / %`, comparaisons `== != < > <= >=`.
@@ -44,6 +46,7 @@ Règles complètes : docs/syntaxe.md. Choix de conception : docs/decisions.md.
 - fizzbuzz.uni : de 1 à 100, par lignes de 10.
 - factorielle.uni : factorielle de 5 (120), puis des factorielles de 1 à 10.
 - tri.uni : tri de [4, 8, 2, 7, 5, 3, 1, 2], résultat `1 2 2 3 4 5 7 8`.
+- conversion.uni : saisie d'un âge, conversion en entier, puis en texte.
 - sinonsi.uni, saisie.uni, erreur.uni : démonstrations.
 - bogue.uni : erreur volontaire à la ligne 3, pour tester les tickets.
 
@@ -59,17 +62,13 @@ fichier .uni -> lexer -> parser -> exécuteur
 - src/entree.php : lecture d'une ligne au clavier, isolée pour être remplacée dans les tests.
 - src/ticket.php : écrit un ticket dans tickets/ sur demande (`--ticket`).
 - bin/lancer.php : point d'entrée.
+- scripts/tests.php : lance tous les tests.
 
 ## Tests
 
-    php tests/testlexer.php
-    php tests/testparser.php
-    php tests/testexecuteur.php
-    php tests/testexemples.php
-    php tests/testerreur.php
-    php tests/testticket.php
+    php scripts/tests.php
 
-Chaque test affiche `OK : N cas`, ou la liste des échecs. Une CI GitHub Actions (.github/workflows/tests.yml) lance ces tests à chaque push.
+ou `composer test` (même chose). Le script lance les six fichiers de tests/ et affiche `Tous les tests sont OK`. Chaque test s'exécute aussi seul, par exemple `php tests/testlexer.php`, et affiche `OK : N cas` ou la liste des échecs. Une CI GitHub Actions (.github/workflows/tests.yml) lance le script à chaque push.
 
 ## Tickets
 
@@ -77,13 +76,13 @@ Chaque test affiche `OK : N cas`, ou la liste des échecs. Une CI GitHub Actions
 
 ## Limites connues
 
-- Entiers et textes uniquement, pas de conversion entre les deux.
+- Entiers et textes uniquement, avec conversion `entier x` et `texte x`. Pas de nombres négatifs.
 - Pas de listes ni de fonctions. Le tri est écrit à la main sur 8 variables ; le tri de 1 et 3 tableaux (cas 1bis) est prévu avec les listes (v1.1).
 - La saisie lit une ligne à la fois.
 - `si x` (un seul mot) teste la valeur telle quelle.
 - `crier` d'une comparaison affiche 1 ou rien.
 - Une boucle est limitée à 1 000 000 d'itérations.
-- Les mots `a` et `de` sont réservés.
+- Les mots `a`, `de`, `entier` et `texte` sont réservés.
 
 ## Sources
 
