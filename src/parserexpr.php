@@ -1,5 +1,5 @@
 <?php
-const RESERVES = ['crier', 'murmurer', 'licorne', 'galoper', 'de', 'a', 'fin', 'si', 'sinon', 'et', 'ou', 'non', 'lire'];
+const RESERVES = ['crier', 'murmurer', 'licorne', 'galoper', 'de', 'a', 'fin', 'si', 'sinon', 'et', 'ou', 'non', 'lire', 'entier', 'texte'];
 
 // Une expression : 1 mot, "non x" (2 mots), ou "a op b" (3 mots).
 function parserexpr($mots, $ligne)

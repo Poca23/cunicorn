@@ -32,6 +32,9 @@ $attendu = [
     ["lire x\ncrier x", '2 instruction(s)'],
     ['lire', 'ligne 1 : nom de variable invalide : '],
     ['lire x y', 'ligne 1 : forme attendue : lire x'],
+    ["licorne x = 1\nentier x\ntexte x", '3 instruction(s)'],
+    ['entier', 'ligne 1 : nom de variable invalide : '],
+    ['licorne entier = 1', 'ligne 1 : nom de variable invalide : entier'],
 ];
 
 $echecs = 0;
@@ -43,3 +46,4 @@ foreach ($attendu as [$code, $resultat]) {
     }
 }
 echo $echecs ? "$echecs echec(s)\n" : "OK : " . count($attendu) . " cas\n";
+exit($echecs ? 1 : 0);
