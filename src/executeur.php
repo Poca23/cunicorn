@@ -21,6 +21,10 @@ function executer($arbre, &$variables)
                 $saisie = lireentree() ?? erreur($ligne, 'fin de saisie');
                 $variables[$instruction['nom']] = ctype_digit($saisie) ? (int) $saisie : $saisie;
                 break;
+            case 'entier':
+            case 'texte':
+                $variables[$instruction['nom']] = convertir($instruction['type'], valeur($instruction['nom'], $variables, $ligne), $ligne);
+                break;
             case 'galoper':
                 $debut = evaluer($instruction['debut'], $variables, $ligne);
                 $fin = evaluer($instruction['fin'], $variables, $ligne);
@@ -41,6 +45,18 @@ function executer($arbre, &$variables)
                 break;
         }
     }
+}
+
+// Convertit une valeur en entier ou en texte. Un texte non numerique est une erreur.
+function convertir($type, $valeur, $ligne)
+{
+    if ($type === 'texte') {
+        return (string) $valeur;
+    }
+    if (is_int($valeur) || ctype_digit($valeur)) {
+        return (int) $valeur;
+    }
+    erreur($ligne, "conversion impossible : $valeur");
 }
 
 // Evalue une expression de 1 mot, "non x" (2 mots) ou "a op b" (3 mots).

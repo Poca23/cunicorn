@@ -42,10 +42,10 @@ function parserinstruction($lignes, &$position)
         }
         return ['type' => $type, 'ligne' => $ligne, 'nom' => $mots[1], 'expr' => parserexpr(array_slice($mots, 3), $ligne)];
     }
-    if ($type === 'lire') {
+    if (in_array($type, ['lire', 'entier', 'texte'])) {
         verifiernom($mots[1] ?? '', $ligne);
         if (count($mots) !== 2) {
-            erreur($ligne, 'forme attendue : lire x');
+            erreur($ligne, "forme attendue : $type x");
         }
         return ['type' => $type, 'ligne' => $ligne, 'nom' => $mots[1]];
     }
