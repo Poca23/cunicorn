@@ -3,6 +3,7 @@
 Un petit langage de programmation interprété, écrit en PHP natif. Léger, précis, robuste, sécurisé, élégant, avec une pointe d'humour.
 
 Projet d'entraînement : CDA 2026-2027, Claire Naudin.
+Version : 1.0.2
 
 ## Prérequis
 
