@@ -3,4 +3,5 @@
 *.log
 .vscode/
 
-feuille_de_route/
+docs/feuille_de_route/
+docs/links
