@@ -3,6 +3,7 @@
 Un petit langage de programmation interprété, écrit en PHP natif. Léger, précis, robuste, sécurisé, élégant, avec une pointe d'humour.
 
 Projet d'entraînement : CDA 2026-2027, Claire Naudin.
+
 Version : 1.0.2
 
 ## Prérequis
@@ -56,6 +57,7 @@ fichier .uni -> lexer -> parser -> exécuteur
 - src/executeur.php et src/calcul.php : exécutent et calculent.
 - src/erreur.php : erreurs au format `ligne N : message`, avec la ligne source en dessous.
 - src/entree.php : lecture d'une ligne au clavier, isolée pour être remplacée dans les tests.
+- src/ticket.php : écrit un ticket dans tickets/ sur demande (`--ticket`).
 - bin/lancer.php : point d'entrée.
 
 ## Tests
