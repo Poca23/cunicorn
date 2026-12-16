@@ -70,6 +70,8 @@ fichier .uni -> lexer -> parser -> exécuteur
 
 ou `composer test` (même chose). Le script lance les six fichiers de tests/ et affiche `Tous les tests sont OK`. Chaque test s'exécute aussi seul, par exemple `php tests/testlexer.php`, et affiche `OK : N cas` ou la liste des échecs. Une CI GitHub Actions (.github/workflows/tests.yml) lance le script à chaque push.
 
+Le hook pre-commit (php scripts/hooks.php installer) lance les tests et refuse tout fichier de plus de 100 lignes.
+
 ## Tickets
 
 `php bin/lancer.php --ticket fichier.uni` : en cas d'erreur, écrit un ticket dans tickets/ (fichier:ligne, message, extrait, mots-clés, question pour l'agent). Modèle : tickets/modele.md. Règles pour l'agent : AGENTS.md.
