@@ -63,14 +63,15 @@ fichier .uni -> lexer -> parser -> exécuteur
 - src/ticket.php : écrit un ticket dans tickets/ sur demande (`--ticket`).
 - bin/lancer.php : point d'entrée.
 - scripts/tests.php : lance tous les tests.
+- scripts/hooks.php : contrôles avant commit (tests, 100 lignes), installation du hook.
 
 ## Tests
 
     php scripts/tests.php
 
-ou `composer test` (même chose). Le script lance les six fichiers de tests/ et affiche `Tous les tests sont OK`. Chaque test s'exécute aussi seul, par exemple `php tests/testlexer.php`, et affiche `OK : N cas` ou la liste des échecs. Une CI GitHub Actions (.github/workflows/tests.yml) lance le script à chaque push.
+ou `composer test` (même chose). Le script lance les sept fichiers de tests/ et affiche `Tous les tests sont OK`. Chaque test s'exécute aussi seul, par exemple `php tests/testlexer.php`, et affiche `OK : N cas` ou la liste des échecs. Une CI GitHub Actions (.github/workflows/tests.yml) lance le script à chaque push.
 
-Le hook pre-commit (php scripts/hooks.php installer) lance les tests et refuse tout fichier de plus de 100 lignes.
+Le hook pre-commit s'installe une fois par clone avec `php scripts/hooks.php installer`. Il lance les tests et refuse tout fichier de plus de 100 lignes (code et .md).
 
 ## Tickets
 
