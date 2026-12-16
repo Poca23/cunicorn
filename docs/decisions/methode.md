@@ -17,7 +17,7 @@ Sources : commits (`git log`), échanges avec le LLM résumés à la main, ticke
 - Alternative écartée : règles dispersées dans README.md.
 - Raison : un seul endroit à lire pour l'agent.
 
-## 12. Hook pre-commit en PHP
+## 14. Hook pre-commit en PHP
 
 - Contexte : l'IA peut se tromper ; le projet doit se contrôler seul.
 - Choix : scripts/hooks.php lance les tests et la règle des 100 lignes ; un lanceur de 2 lignes est posé dans .git/hooks.

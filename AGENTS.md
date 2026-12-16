@@ -17,7 +17,7 @@ CUnicorn est un petit langage de programmation interprété, avec un ton léger 
 - src/ : lexer, parser, parserexpr, executeur, calcul, erreur, entree, ticket (.php).
 - exemples/ : programmes .uni.
 - tests/ : un fichier test\*.php par module ou par exemple.
-- scripts/ : tests.php, lance tous les tests.
+- scripts/ : tests.php (lance tous les tests), hooks.php (hook pre-commit).
 - docs/ : syntaxe.md (la syntaxe du langage), decisions.md (index) et decisions/ (le « pourquoi »).
 - tickets/ : modele.md, exemples de tickets.
 - À ne pas lire : docs/feuille_de_route/ et docs/links/ (notes personnelles, ignorées par Git).
@@ -41,7 +41,7 @@ CUnicorn est un petit langage de programmation interprété, avec un ton léger 
 6. Documentation dans le code : un commentaire d'une ligne au-dessus de chaque fonction.
 7. Exemple : un programme dans exemples/ si la fonctionnalité est visible.
 8. Vérifier : php scripts/tests.php doit rester vert.
-9. Documenter : une décision de 4 lignes dans docs/decisions.md (contexte, choix, alternative écartée, raison), puis mettre à jour README.md.
+9. Documenter : une décision de 4 lignes dans le fichier concerné de docs/decisions/ (contexte, choix, alternative écartée, raison), son numéro dans l'index docs/decisions.md, puis mettre à jour README.md.
 10. Source citée pour tout code copié.
 
 ## Règles impératives
