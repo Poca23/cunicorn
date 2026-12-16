@@ -29,6 +29,7 @@ CUnicorn est un petit langage de programmation interprété, avec un ton léger 
 - Lancer un programme : php bin/lancer.php exemples/hello.uni
 - Ticket : php bin/lancer.php --ticket exemples/bogue.uni (écrit dans tickets/)
 - Aide : php bin/lancer.php --aide
+- Hook pre-commit : php scripts/hooks.php installer (une fois par clone).
 
 ## Méthodologie pour toute nouvelle fonctionnalité
 

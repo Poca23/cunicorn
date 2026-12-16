@@ -17,6 +17,13 @@ Sources : commits (`git log`), échanges avec le LLM résumés à la main, ticke
 - Alternative écartée : règles dispersées dans README.md.
 - Raison : un seul endroit à lire pour l'agent.
 
+## 12. Hook pre-commit en PHP
+
+- Contexte : l'IA peut se tromper ; le projet doit se contrôler seul.
+- Choix : scripts/hooks.php lance les tests et la règle des 100 lignes ; un lanceur de 2 lignes est posé dans .git/hooks.
+- Alternative écartée : outil externe (husky, lefthook).
+- Raison : zéro dépendance, le contrôle est versionné et testé.
+
 ## Principe éco
 
 - Éco-code : nomenclature stricte (noms en minuscules, un rôle par fichier, 100 lignes maximum), le moins de code possible.
